@@ -2,7 +2,10 @@
 """chrX:130,000,001-150,000,000 の DepMap gene effect(HCT116)のランク順ドットプロット。
 
 入力は論文用の表 out/Table_chrX_130-150Mb_DepMap_gene_effect.csv(make_depmap_table.py が作る)。
-gene effect の値がある 70 遺伝子を昇順に並べ、x = ランク、y = gene effect をプロットする。
+20 Mb に完全に含まれる遺伝子(position_in_region == "fully within")のうち、
+gene effect の値がある 69 遺伝子を昇順に並べ、x = ランク、y = gene effect をプロットする。
+左の切断点を跨ぐ BCORL1 は表には載るが、論文の母数(109 / 69)に合わせて描かない
+(2026-11-27 から。それまでは BCORL1 を含む 70 点で、その版は out/depmap_rank_plot/00_log/)。
 閾値線は引かない。上位 6 遺伝子にだけ遺伝子名を付ける。
 
 出力は out/depmap_rank_plot/ に PDF と PNG。
@@ -22,6 +25,7 @@ SRC = os.path.join(HERE, "out", "Table_chrX_130-150Mb_DepMap_gene_effect.csv")
 OUT = os.path.join(HERE, "out", "depmap_rank_plot")
 
 N_LABEL = 6
+N_EXPECTED = 69           # 109 protein-coding のうち DepMap のスコアがあるもの(Methods と同じ)
 ENJI = "#B3424A"          # 臙脂色
 DOT = "#1A1A1A"
 # DepMap の FAQ が目安として挙げる値(-0.5 で depletion、-1 で強い殺傷)
@@ -82,6 +86,7 @@ LABEL_POS = {
 
 def load():
     df = pd.read_csv(SRC)
+    df = df[df["position_in_region"] == "fully within"]
     df = df.dropna(subset=["depmap_gene_effect_HCT116"]).copy()
     df = df.sort_values("depmap_gene_effect_HCT116").reset_index(drop=True)
     df["rank"] = df.index + 1
@@ -141,6 +146,8 @@ def main():
         print("warning: Helvetica Oblique を用意できなかったので遺伝子名が立体になる")
     df = load()
     print(f"plotted genes: {len(df)}")
+    if len(df) != N_EXPECTED:
+        raise SystemExit(f"error: 点の数が {len(df)} で、期待値 {N_EXPECTED} と合わない")
     print(df.head(N_LABEL)[["rank", "gene_symbol", "depmap_gene_effect_HCT116"]].to_string(index=False))
     for shape in SHAPES:
         for enji in (False, True):
