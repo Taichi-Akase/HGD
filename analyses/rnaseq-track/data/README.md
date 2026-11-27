@@ -1,11 +1,10 @@
 # rnaseq-track / data
 
-Inputs are not tracked by git. Download each file from the source below and
-place it in this directory.
+The alignment this script reads is sequencing data generated in this study. It
+is not redistributed here; see the Data availability statement of the
+manuscript for the repository and accession.
 
-| file | source | release / accession | checksum (md5) |
-| --- | --- | --- | --- |
-| _to be completed_ | | | |
-
-Files that cannot be redistributed are noted here together with how to obtain
-them.
+| input | note |
+| --- | --- |
+| coordinate-sorted BAM, indexed | passed on the command line, not read from this directory |
+| bam2wig 1.6 | https://github.com/MikeAxtell/bam2wig |

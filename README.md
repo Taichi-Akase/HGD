@@ -23,11 +23,15 @@ shared/            reference annotations used by more than one analysis
 | `analyses/region-genes` | gene content of the target region and CRISPR dependency scores |
 | `analyses/repeat-content` | repeat and transposable-element content of the target region |
 | `analyses/rnaseq-track` | expression track distributed as Supplementary Data |
+
+Read trimming, alignment and transcript quantification were done with published
+pipelines and tools, whose names and versions are given in the Methods. There is
+no custom code for those steps, so none is included here.
 | `analyses/intron-length` | exonic and intronic length of essential and non-essential genes |
 
 ## Running the code
 
-Python 3.12.1 was used. Install the dependencies with:
+Python 3.12.1 was used. Install the pinned dependencies with:
 
 ```
 pip install -r requirements.txt
