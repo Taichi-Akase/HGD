@@ -1,0 +1,9 @@
+# Python 3.12.1
+#
+# Pinned versions will be recorded here once the final set of scripts is in
+# place. The analyses use only the packages listed below.
+matplotlib
+numpy
+openpyxl
+pandas
+scipy

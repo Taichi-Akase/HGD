@@ -1,0 +1,13 @@
+# Input data and results are not tracked. Both are reproduced from the
+# instructions in each data/README.md; large reference files cannot be
+# redistributed here (GitHub rejects files over 100 MB).
+analyses/*/data/*
+analyses/*/out/*
+shared/*
+!analyses/*/data/README.md
+!**/.gitkeep
+!shared/README.md
+
+__pycache__/
+*.pyc
+.DS_Store
