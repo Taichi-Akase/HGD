@@ -57,3 +57,9 @@ manuscript.
 
 Versions of the third-party tools used are given in the Methods of the
 manuscript rather than repeated here.
+
+## License
+
+The code in this repository is released under the MIT License; see `LICENSE`.
+The reference data downloaded into `data/` and `shared/` are covered by the
+terms of their original providers, not by this license.
