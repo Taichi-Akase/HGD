@@ -12,6 +12,7 @@ gene effect の値がある 69 遺伝子を昇順に並べ、x = ランク、y =
   形: square / portrait / landscape
   色: plain(全点黒) / enji(上位 6 遺伝子を臙脂色)
   基準線: nolines(なし) / ref(DepMap FAQ の -0.5 と -1 に灰色の破線)
+  末尾の _69 は点の数。BCORL1 を含む 70 点の旧版(末尾なし)と区別する(2026-11-27 から)。
 """
 import os
 
@@ -156,7 +157,7 @@ def main():
                     OUT,
                     f"DepMap_gene_effect_rank_20Mb_{shape}_"
                     f"{'enji' if enji else 'plain'}_"
-                    f"{'ref' if lines else 'nolines'}")
+                    f"{'ref' if lines else 'nolines'}_{N_EXPECTED}")
                 draw(df, shape, enji, lines, stem)
                 print("wrote", os.path.basename(stem) + ".pdf/.png")
 
